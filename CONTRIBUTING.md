@@ -1,11 +1,21 @@
 # Contributing to DiskForge
 
-Thank you for helping. DiskForge changes disks, so a careless change can destroy someone's data. Please read this page before you
-open a pull request.
+Thank you for helping. This repository holds DiskForge's releases and documentation; the source code is not published here. You
+can help by reporting bugs, suggesting ideas and fixing the documentation.
+
+The second part of this page, [For the maintainer](#for-the-maintainer), describes how DiskForge's source is built, tested and
+changed. DiskForge changes disks, so a careless change can destroy someone's data; those rules apply to every code change.
 
 ## Contents
 
+How you can help:
+
 - [Reporting bugs and ideas](#reporting-bugs-and-ideas)
+- [Security and safety problems](#security-and-safety-problems)
+- [Documentation fixes](#documentation-fixes)
+
+[For the maintainer](#for-the-maintainer):
+
 - [Setting up](#setting-up)
 - [Building and testing](#building-and-testing)
 - [Safety rules for every change](#safety-rules-for-every-change)
@@ -17,7 +27,8 @@ open a pull request.
 
 ## Reporting bugs and ideas
 
-Open an issue at <https://github.com/aashenaifi/DiskForge/issues>. For a bug, please include:
+Open an issue at <https://github.com/aashenaifi/DiskForge/issues/new/choose> and choose **Bug report**; the form asks for the
+details below. For a bug, please include:
 
 - the DiskForge version (`DiskForge.exe version`) and your Windows version;
 - what you did, what you expected and what happened;
@@ -25,6 +36,20 @@ Open an issue at <https://github.com/aashenaifi/DiskForge/issues>. For a bug, pl
   and names). Check the file before attaching it.
 
 Never attach disk images or recovered files that contain personal data.
+
+## Security and safety problems
+
+If DiskForge changed a disk you did not ask it to change, got past one of its safety checks, or installed an update that should
+have been refused, don't open a public issue. Report it privately as described in [SECURITY.md](SECURITY.md).
+
+## Documentation fixes
+
+Fixes to the README and the files in `docs/` are welcome as pull requests. Keep every statement checkable against the program,
+and make sure screenshots show no drive serial numbers or personal file names.
+
+## For the maintainer
+
+The sections below describe the DiskForge source code, which is kept outside this repository.
 
 ## Setting up
 

@@ -3,10 +3,14 @@
 This document explains DiskForge's main parts and the decisions behind them. It is written for people who want to read or change
 the code. For what DiskForge does, see the [README](../README.md); for the full feature plan, see [FEATURES.md](FEATURES.md).
 
+> The source code this document describes is not published in this repository. File, class and folder names are given so the
+> design can be followed; they are not links.
+
 ## Contents
 
 - [Design rules](#design-rules)
 - [The build](#the-build)
+- [Source layout](#source-layout)
 - [Engine and window](#engine-and-window)
 - [Jobs: one description, two front ends](#jobs-one-description-two-front-ends)
 - [Writing to disks: Guard and the journal](#writing-to-disks-guard-and-the-journal)
@@ -48,6 +52,40 @@ DiskForge has no project file. `build.cmd` calls the C# compiler that ships with
 
 `build.cmd test` then runs the self-test. Because the self-test is built first, a lock on `DiskForge.exe` (a copy still running)
 stops the build after the self-test was already replaced; close DiskForge before building.
+
+## Source layout
+
+```text
+DiskForge/
+├── build.cmd            Builds the icon, the self-test, DiskForge.exe, then seals the exe
+├── src/                 All program code
+│   ├── Core.cs          Device access, drive inventory, health
+│   ├── Write.cs         The only place that writes to disks (Guard)
+│   ├── Tools*.cs        Job descriptions, one file per stage (used by window and command line)
+│   ├── FileSys*.cs, Recover.cs, Containers.cs, Layers.cs, Carve.cs
+│   │                    Read-only file system, image and RAID readers; recovery
+│   ├── PartEdit.cs, MakeFs.cs, Volumes.cs, VDisk.cs, CopyDisk.cs, Erase.cs, Pack.cs
+│   │                    Partitions, file system creation, copies, wiping, DiskForge's backup format
+│   ├── Jobs.cs, Schedule.cs, Services.cs, Monitor.cs, Reports.cs
+│   │                    Job queue, scheduled tasks, settings, alerts and trends, reports
+│   ├── Cli.cs           Command line
+│   ├── Update.cs        GitHub updates and the installer helper
+│   ├── Credit.cs        The author credit and the program seal
+│   ├── Shell.cs         Main window, tray icon and program start (window only)
+│   ├── Pages*.cs, Controls*.cs, Styles.xaml
+│   │                    Pages and controls (window only)
+│   ├── Theme.cs, IconArt.cs
+│   │                    Colours of both themes, and the icon drawn in code
+│   └── features.txt, smart.txt, credit.txt, update-key.txt, app.manifest
+│                        Data built into the program
+├── tests/               Self-test (C#) and real-hardware test scripts (PowerShell)
+├── tools/               Build and release helpers: MakeIcon.cs, Seal.cs, release.ps1, screenshots.ps1
+├── docs/                Feature plan, architecture, test results, screenshots
+├── backup/              Snapshots of earlier versions (kept locally, not part of the repository)
+└── release/             Built release files (not part of the repository)
+```
+
+Every source file starts with a comment that says what it contains.
 
 ## Engine and window
 

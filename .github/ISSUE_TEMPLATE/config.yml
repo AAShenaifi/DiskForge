@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security or safety problem
+    url: https://github.com/aashenaifi/DiskForge/blob/main/SECURITY.md
+    about: A problem that could damage data or get past a safety check. Please report it privately, as described here.

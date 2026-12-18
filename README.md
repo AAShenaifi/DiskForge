@@ -16,23 +16,22 @@
   <img alt=".NET Framework 4" src="https://img.shields.io/badge/.NET%20Framework-4.x-512BD4">
 </p>
 
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#why-diskforge">Why DiskForge</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#safety">Safety</a> ·
+  <a href="#limits">Limits</a> ·
+  <a href="#troubleshooting">Troubleshooting</a> ·
+  <a href="#privacy">Privacy</a> ·
+  <a href="#releases-and-updates">Releases</a>
+</p>
+
 ---
 
-## Contents
-
-- [What DiskForge is](#what-diskforge-is)
-- [Features](#features)
-- [Screenshots](#screenshots)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Configuration](#configuration)
-- [Safety](#safety)
-- [How it works](#how-it-works)
-- [Building from source](#building-from-source)
-- [Project structure](#project-structure)
-- [Releases and updates](#releases-and-updates)
-- [Contributing](#contributing)
-- [License](#license)
+> This repository holds DiskForge's **releases and documentation**. The source code is not published here.
 
 ## What DiskForge is
 
@@ -53,6 +52,36 @@ The same engine drives the window and a full command line, so everything you can
 > **Status.** DiskForge is version 2.2 and still growing. Its plan lists 114 features: 47 are **available**, 65 are **partly
 > available**, 1 is not built yet and 1 cannot be built. The **All features** page in the app (or `DiskForge features`) shows the
 > state of each one. The full plan is in [docs/FEATURES.md](docs/FEATURES.md).
+
+## Quick start
+
+1. Download `DiskForge.exe` from the [latest release](https://github.com/aashenaifi/DiskForge/releases/latest).
+2. Run it. There is no installer. If Windows SmartScreen warns you, choose **More info** > **Run anyway** (the program is not
+   code-signed).
+3. Pick a drive on the left. **Home** shows the health, temperature and free space of every drive. Press **Ctrl+K** to search for
+   any feature.
+
+Changes to real disks are off until you turn them on in **Settings**, so looking around is safe. On the command line:
+
+```bat
+start /wait "" DiskForge.exe drives
+DiskForge.exe health --disk 0 --json
+DiskForge.exe help
+```
+
+More in [Installation](#installation) and [Usage](#usage).
+
+## Why DiskForge
+
+- **One program instead of a dozen.** Drive health, tests, partitions, disk images and backups, file recovery, wiping and disk
+  space are in one window.
+- **Native code only.** DiskForge never runs `diskpart`, `format`, `robocopy` or any other program behind the scenes.
+- **Safe by default.** Changes to real disks are off until you turn them on, the Windows disk is blocked for destructive jobs, and
+  every write goes through one guarded place. See [Safety](#safety).
+- **The window and the command line do the same things.** One engine drives both, and every command can answer in JSON.
+- **Signed updates.** A new version is installed only if it matches its SHA-256 checksum and the DiskForge release signature, and
+  the old version comes back if the new one does not start.
+- **Portable if you want.** One empty file next to the program keeps all settings and logs beside it.
 
 ## Features
 
@@ -196,6 +225,46 @@ DiskForge reads by default and writes only when you clearly ask. From the safety
 In the code, every write to a disk, volume or image goes through one class (`Guard` in `src/Write.cs`). Read-only parts, such as the
 file system readers, health reading and recovery, have no way to write.
 
+## Limits
+
+- **Still growing.** Of the 114 planned features, 65 are only partly available, 1 is not built yet and 1 cannot be built. The
+  **All features** page in the app shows the state of each one.
+- **Writing to physical disks is not yet tested on real hardware.** Partition changes, formatting and cloning to a disk go through
+  code that is marked as untested on real disks; the Partitions page says so too. Image files are tested.
+- **Windows 10 and 11, 64-bit, only.**
+- **English only.**
+- **Not code-signed**, so SmartScreen may warn you the first time.
+- **USB drives** show health data and temperatures only when DiskForge runs as administrator.
+
+## Troubleshooting
+
+- **SmartScreen blocks the program.** Choose **More info** > **Run anyway**, but only for a file downloaded from the
+  [release page](https://github.com/aashenaifi/DiskForge/releases/latest).
+- **A USB drive shows "No data".** Its health is read through the USB adapter, which needs administrator rights: use **Restart as
+  administrator** in the top bar. For temperatures from the moment you sign in, turn on **Start as administrator** in Settings.
+- **A job that changes a disk is refused.** **Allow changes on real disks** is off in Settings, the disk is the Windows disk, or it
+  is on the protected-disk list. See [Safety](#safety).
+- **`cmd.exe` shows nothing or doesn't wait.** `DiskForge.exe` is a window program: use `start /wait "" DiskForge.exe ...` or pipe
+  the output, as in `DiskForge.exe drives | more`.
+- **Exit code 4** means the command needs administrator rights. **Exit code 9** means DiskForge refused to start because its program
+  file or author credit was changed: download it again from the release page.
+- **Still stuck?** Open a [bug report](https://github.com/aashenaifi/DiskForge/issues/new/choose).
+
+## Privacy
+
+DiskForge has no telemetry and sends no usage data. It uses the network only for these features:
+
+| Feature | Connects to | When |
+|---|---|---|
+| Update check | GitHub, over HTTPS | At start (at most once a day, if **Check for updates when DiskForge starts** is on) or when you choose **Check for updates** |
+| E-mail alerts | The mail server you enter | Only if you set up alerts by e-mail |
+| Cloud storage scan | The S3, Azure or WebDAV address you enter | When you run it |
+| Sharing a disk with another PC | Listens on a port (47611 unless you change it) for PCs that know the code | Only while that job runs; you choose **Only this PC** or **Other PCs in my network** |
+| Other PCs | A shared folder you choose, where each PC writes a small status file | When you use that page |
+
+The update check identifies itself only as `DiskForge/<version>`. Reports and debug bundles can leave out serial numbers
+(**Hide serial numbers in reports**, or `--hide` on the command line).
+
 ## How it works
 
 A longer explanation of the components and design decisions is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). In short:
@@ -214,53 +283,11 @@ A longer explanation of the components and design decisions is in [docs/ARCHITEC
 - **Updates** come from this repository's GitHub releases, over HTTPS, and are installed only when the download matches its SHA-256
   checksum and carries the DiskForge release signature.
 
-## Building from source
+## Source code
 
-No Visual Studio or SDK is needed: DiskForge builds with the C# compiler that ships with Windows
-(`%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe`).
-
-```powershell
-.\build.cmd          # builds DiskForge.exe and DiskForge.SelfTest.exe
-.\build.cmd test     # builds both, then runs the self-test
-```
-
-The self-test runs about 890 checks. It reads the PC's real drives but writes only to image files and temporary folders, never to a
-real disk. See
-[CONTRIBUTING.md](CONTRIBUTING.md) for the test scripts that use real hardware.
-
-## Project structure
-
-```text
-DiskForge/
-├── build.cmd            Builds the icon, the self-test, DiskForge.exe, then seals the exe
-├── src/                 All program code
-│   ├── Core.cs          Device access, drive inventory, health
-│   ├── Write.cs         The only place that writes to disks (Guard)
-│   ├── Tools*.cs        Job descriptions, one file per stage (used by window and command line)
-│   ├── FileSys*.cs, Recover.cs, Containers.cs, Layers.cs, Carve.cs
-│   │                    Read-only file system, image and RAID readers; recovery
-│   ├── PartEdit.cs, MakeFs.cs, Volumes.cs, VDisk.cs, CopyDisk.cs, Erase.cs, Pack.cs
-│   │                    Partitions, file system creation, copies, wiping, DiskForge's backup format
-│   ├── Jobs.cs, Schedule.cs, Services.cs, Monitor.cs, Reports.cs
-│   │                    Job queue, scheduled tasks, settings, alerts and trends, reports
-│   ├── Cli.cs           Command line
-│   ├── Update.cs        GitHub updates and the installer helper
-│   ├── Credit.cs        The author credit and the program seal
-│   ├── Shell.cs         Main window, tray icon and program start (window only)
-│   ├── Pages*.cs, Controls*.cs, Styles.xaml
-│   │                    Pages and controls (window only)
-│   ├── Theme.cs, IconArt.cs
-│   │                    Colours of both themes, and the icon drawn in code
-│   └── features.txt, smart.txt, credit.txt, update-key.txt, app.manifest
-│                        Data built into the program
-├── tests/               Self-test (C#) and real-hardware test scripts (PowerShell)
-├── tools/               Build and release helpers: MakeIcon.cs, Seal.cs, release.ps1, screenshots.ps1
-├── docs/                Feature plan, architecture, test results, screenshots
-├── backup/              Snapshots of earlier versions (kept locally, not part of the repository)
-└── release/             Built release files (not part of the repository)
-```
-
-Every source file starts with a comment that says what it contains.
+The source code is not published in this repository. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) describes how it is organised
+and built: DiskForge builds with the C# compiler that ships with Windows, without Visual Studio, and its self-test runs about 890
+checks that read the PC's real drives but write only to image files and temporary folders.
 
 ## Releases and updates
 
@@ -274,12 +301,15 @@ day, and only if that setting is on) or when you choose **Check for updates** in
    keeps the old one as `DiskForge.exe.bak`, and starts the new version;
 4. puts the old version back if the new one does not start.
 
-Maintainers publish a release with `tools\release.ps1`; see [CONTRIBUTING.md](CONTRIBUTING.md#releasing).
+The maintainer builds, signs and publishes each release; see [CONTRIBUTING.md](CONTRIBUTING.md#releasing).
 
 ## Contributing
 
-Bug reports and ideas are welcome in [GitHub Issues](https://github.com/aashenaifi/DiskForge/issues). Before changing code, read
-[CONTRIBUTING.md](CONTRIBUTING.md): it covers building, the self-test, the safety rules every change must keep, and code style.
+Bug reports and ideas are welcome in [GitHub Issues](https://github.com/aashenaifi/DiskForge/issues); the bug report form asks for
+what helps most. Since the source code is not published here, the most useful help is a clear bug report, an idea or a
+documentation fix. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+A problem that could damage data or get past a safety check should be reported privately: see [SECURITY.md](SECURITY.md).
 
 ## License
 

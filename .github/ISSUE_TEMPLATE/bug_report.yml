@@ -1,0 +1,89 @@
+name: Bug report
+description: Something in DiskForge doesn't work as expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please search the existing issues first.
+        A problem that could damage data or get past a safety check is not for a public issue: see [SECURITY.md](https://github.com/aashenaifi/DiskForge/blob/main/SECURITY.md).
+        Don't paste drive serial numbers or personal file names.
+  - type: input
+    id: version
+    attributes:
+      label: DiskForge version
+      description: Run `DiskForge.exe version`.
+      placeholder: e.g. 2.2
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: Run `winver`.
+      placeholder: e.g. Windows 11 24H2
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options:
+        - In the window
+        - On the command line
+        - In a scheduled or background check
+    validations:
+      required: true
+  - type: dropdown
+    id: admin
+    attributes:
+      label: Was DiskForge running as administrator?
+      options:
+        - "Yes"
+        - "No"
+        - I don't know
+    validations:
+      required: true
+  - type: input
+    id: drive
+    attributes:
+      label: Drive and connection
+      description: The drive model and how it is connected. Write N/A if no drive is involved.
+      placeholder: e.g. NVMe SSD inside the PC, or a USB stick
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what DiskForge did instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the ... page
+        2. Choose ...
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: exitcode
+    attributes:
+      label: Exit code (command line only)
+      placeholder: e.g. 2
+  - type: textarea
+    id: log
+    attributes:
+      label: Log lines
+      description: The matching lines from `jobs.log` (in `%LOCALAPPDATA%\DiskForge`), or attach a debug bundle made with `DiskForge.exe bundle report.zip --hide`. Remove serial numbers first.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: I removed drive serial numbers and personal file names.
+          required: true
+        - label: This is not a security or safety problem (those go to private reporting, see SECURITY.md).
+          required: true
