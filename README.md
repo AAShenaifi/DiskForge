@@ -2,10 +2,6 @@
   <img src="docs/images/logo.png" alt="DiskForge logo" width="128" height="128">
 </p>
 
-<p align="center">
-  <img src="docs/images/home.png" alt="DiskForge home page with four drives" width="760">
-</p>
-
 <h1 align="center">DiskForge</h1>
 
 <p align="center">
@@ -31,6 +27,10 @@
   <a href="#troubleshooting">Troubleshooting</a> ·
   <a href="#privacy">Privacy</a> ·
   <a href="#releases-and-updates">Releases</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/home.png" alt="DiskForge home page with four drives" width="760">
 </p>
 
 ---
