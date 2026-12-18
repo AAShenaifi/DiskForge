@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="docs/images/logo.png" alt="DiskForge logo" width="128" height="128">
+</p>
+
+<p align="center">
   <img src="docs/images/home.png" alt="DiskForge home page with four drives" width="760">
 </p>
 
